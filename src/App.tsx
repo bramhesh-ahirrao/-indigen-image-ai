@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import AppContent from './AppContent';
 import Login from './components/auth/Login';
 import Register from './components/auth/Register';
+import { AdminDashboard } from './components/admin/AdminDashboard';
 import { authAPI, authService } from './services/apiService';
 
 interface User {
@@ -62,24 +64,31 @@ const App: React.FC = () => {
     );
   }
 
-  if (!user) {
-    return (
-      <div className="min-h-screen bg-background">
-        {showLogin ? (
-          <Login onLogin={handleLogin} onToggle={() => setShowLogin(false)} />
-        ) : (
-          <Register onRegister={handleRegister} onToggle={() => setShowLogin(true)} />
-        )}
-      </div>
-    );
-  }
-
   return (
-    <AppContent 
-      user={user} 
-      onLogout={handleLogout}
-      onUpdateUser={(updatedUser) => setUser(updatedUser)}
-    />
+    <Router>
+      <Routes>
+        <Route path="/admin/*" element={<AdminDashboard />} />
+        <Route path="/login" element={
+          user ? <Navigate to="/" replace /> : 
+          <Login onLogin={handleLogin} onToggle={() => setShowLogin(false)} />
+        } />
+        <Route path="/register" element={
+          user ? <Navigate to="/" replace /> : 
+          <Register onRegister={handleRegister} onToggle={() => setShowLogin(true)} />
+        } />
+        <Route path="/" element={
+          user ? (
+            <AppContent 
+              user={user} 
+              onLogout={handleLogout}
+              onUpdateUser={(updatedUser) => setUser(updatedUser)}
+            />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        } />
+      </Routes>
+    </Router>
   );
 };
 
