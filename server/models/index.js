@@ -2,6 +2,9 @@ const User = require('./User');
 const TokenPackage = require('./TokenPackage');
 const Payment = require('./Payment');
 const TokenUsage = require('./TokenUsage');
+const Admin = require('./Admin');
+const SystemSettings = require('./SystemSettings');
+const ApiKey = require('./ApiKey');
 
 // Define associations
 User.hasMany(Payment, { foreignKey: 'user_id', as: 'payments' });
@@ -17,5 +20,8 @@ module.exports = {
   User,
   TokenPackage,
   Payment,
-  TokenUsage
+  TokenUsage,
+  Admin,
+  SystemSettings,
+  ApiKey
 };
