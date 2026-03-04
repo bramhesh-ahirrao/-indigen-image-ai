@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { adminApi } from '../../services/adminApi';
 
 interface AdminLoginProps {
   onLogin: (adminData: any) => void;
@@ -15,15 +16,16 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLogin }) => {
     setError('');
 
     try {
-      // Simulate admin login - replace with actual API call
-      if (credentials.username === 'admin' && credentials.password === 'admin123') {
-        onLogin({ id: 1, username: 'admin', email: 'admin@indigenai.com', role: 'super_admin' });
-        localStorage.setItem('adminToken', 'admin-token-placeholder');
-      } else {
-        setError('Invalid credentials');
-      }
-    } catch (err) {
-      setError('Login failed');
+      const response = await adminApi.adminLogin({
+        username: credentials.username,
+        password: credentials.password,
+      });
+
+      const { admin, token } = response.data;
+      localStorage.setItem('adminToken', token);
+      onLogin(admin);
+    } catch (err: any) {
+      setError(err.response?.data?.message || 'Login failed');
     } finally {
       setLoading(false);
     }

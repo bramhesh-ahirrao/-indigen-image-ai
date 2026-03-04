@@ -21,7 +21,7 @@ export const ApiKeyManager: React.FC = () => {
 
   const loadApiKeys = async () => {
     try {
-      // Simulate API call - replace with actual admin API
+      // TODO: Replace with real API call before production
       const mockKeys: ApiKey[] = [
         {
           id: 1,
@@ -66,7 +66,7 @@ export const ApiKeyManager: React.FC = () => {
 
   const handleSave = async (key: ApiKey) => {
     try {
-      // Simulate API call - replace with actual admin API
+      // TODO: Replace with real API call before production
       if (editingKey) {
         setApiKeys(apiKeys.map(k => k.id === key.id ? key : k));
       } else {
@@ -81,7 +81,7 @@ export const ApiKeyManager: React.FC = () => {
 
   const handleToggle = async (id: number) => {
     try {
-      setApiKeys(apiKeys.map(k => 
+      setApiKeys(apiKeys.map(k =>
         k.id === id ? { ...k, is_active: !k.is_active } : k
       ));
     } catch (error) {
@@ -135,9 +135,8 @@ export const ApiKeyManager: React.FC = () => {
                     {key.service_name.toUpperCase()}
                   </span>
                   <span className="font-medium text-gray-900">{key.key_name}</span>
-                  <span className={`px-2 py-1 rounded-full text-xs ${
-                    key.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                  }`}>
+                  <span className={`px-2 py-1 rounded-full text-xs ${key.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                    }`}>
                     {key.is_active ? 'Active' : 'Inactive'}
                   </span>
                 </div>
@@ -149,9 +148,8 @@ export const ApiKeyManager: React.FC = () => {
               <div className="flex space-x-2 ml-4">
                 <button
                   onClick={() => handleToggle(key.id)}
-                  className={`px-3 py-1 rounded text-sm ${
-                    key.is_active ? 'bg-yellow-500 text-white' : 'bg-green-500 text-white'
-                  }`}
+                  className={`px-3 py-1 rounded text-sm ${key.is_active ? 'bg-yellow-500 text-white' : 'bg-green-500 text-white'
+                    }`}
                 >
                   {key.is_active ? 'Disable' : 'Enable'}
                 </button>

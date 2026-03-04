@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { adminApi } from '../../services/adminApi';
 import { AdminLogin } from './AdminLogin';
 import { ApiKeyManager } from './ApiKeyManager';
 import { TokenPackageManager } from './TokenPackageManager';
@@ -27,8 +28,8 @@ export const AdminDashboard: React.FC = () => {
     try {
       const token = localStorage.getItem('adminToken');
       if (token) {
-        // Simulate API call - replace with actual admin API
-        setAdmin({ id: 1, username: 'admin', email: 'admin@indigenai.com', role: 'super_admin' });
+        const response = await adminApi.getCurrentAdmin();
+        setAdmin(response.data.admin);
       }
     } catch (error) {
       localStorage.removeItem('adminToken');
@@ -100,11 +101,10 @@ export const AdminDashboard: React.FC = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full text-left px-4 py-3 rounded-md flex items-center space-x-3 transition-colors ${
-                    activeTab === tab.id
-                      ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-700'
-                      : 'text-gray-700 hover:bg-gray-50'
-                  }`}
+                  className={`w-full text-left px-4 py-3 rounded-md flex items-center space-x-3 transition-colors ${activeTab === tab.id
+                    ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-700'
+                    : 'text-gray-700 hover:bg-gray-50'
+                    }`}
                 >
                   <span>{tab.icon}</span>
                   <span>{tab.label}</span>
