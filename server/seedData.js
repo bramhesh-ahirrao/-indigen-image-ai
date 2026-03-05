@@ -1,6 +1,6 @@
+require('dotenv').config();
 const { sequelize, connectDB } = require('./config/database');
 const { TokenPackage } = require('./models');
-require('dotenv').config();
 
 const tokenPackages = [
   {

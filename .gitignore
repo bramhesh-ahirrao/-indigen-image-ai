@@ -22,3 +22,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables
+.env
+.env.*
+
+# Dependencies
+node_modules
+server/node_modules
+
+# Database
+server/*.sqlite
+server/*.sqlite-journal
+
+# Build
+dist
+dist-ssr

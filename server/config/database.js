@@ -9,6 +9,7 @@ const sequelize = new Sequelize(
     port: process.env.DB_PORT || 3306,
     dialect: process.env.DB_DIALECT || 'mysql',
     logging: process.env.NODE_ENV === 'development' ? console.log : false,
+    storage: process.env.DB_STORAGE || './database.sqlite',
     pool: {
       max: 5,
       min: 0,
@@ -27,11 +28,11 @@ const connectDB = async () => {
   try {
     await sequelize.authenticate();
     console.log('✅ MySQL Database connected successfully');
-    
+
     // Sync database models
-    await sequelize.sync({ alter: true });
+    await sequelize.sync();
     console.log('✅ Database models synchronized');
-    
+
   } catch (error) {
     console.error('❌ Database connection error:', error);
     process.exit(1);

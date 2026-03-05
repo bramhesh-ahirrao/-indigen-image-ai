@@ -26,9 +26,9 @@ export const TokenPackageManager: React.FC = () => {
           <div key={pkg.id} className="border rounded-lg p-4">
             <div className="flex justify-between items-center">
               <div>
-                <h3 className="font-semibold">{pkg.name}</h3>
-                <p className="text-sm text-gray-600">{pkg.description}</p>
-                <p className="text-lg font-bold">₹{pkg.price_amount} - {pkg.tokens} tokens</p>
+                <h3 className="text-gray-900 font-bold text-lg">{pkg.name}</h3>
+                <p className="text-sm text-gray-700 font-medium">{pkg.description}</p>
+                <p className="text-xl font-extrabold text-blue-700">₹{pkg.price_amount} - {pkg.tokens} tokens</p>
               </div>
               <div className="flex space-x-2">
                 <button className="bg-blue-500 text-white px-3 py-1 rounded text-sm">Edit</button>

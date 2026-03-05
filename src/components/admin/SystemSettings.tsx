@@ -21,19 +21,19 @@ export const SystemSettings: React.FC = () => {
       <div className="space-y-4">
         {settings.map(setting => (
           <div key={setting.key} className="border rounded-lg p-4">
-            <label className="block text-sm font-medium text-gray-700">{setting.description}</label>
+            <label className="block text-sm font-bold text-gray-900">{setting.description}</label>
             <div className="mt-1 flex items-center space-x-2">
               <input
                 type="text"
                 value={setting.value}
-                onChange={(e) => setSettings(settings.map(s => 
+                onChange={(e) => setSettings(settings.map(s =>
                   s.key === setting.key ? { ...s, value: e.target.value } : s
                 ))}
-                className="flex-1 border border-gray-300 rounded-md shadow-sm py-2 px-3"
+                className="flex-1 border border-gray-300 rounded-md shadow-sm py-2 px-3 font-medium text-gray-900"
               />
-              <button className="bg-blue-500 text-white px-3 py-1 rounded text-sm">Save</button>
+              <button className="bg-blue-500 text-white px-3 py-1 rounded text-sm font-bold">Save</button>
             </div>
-            <p className="text-xs text-gray-500 mt-1">Key: {setting.key}</p>
+            <p className="text-xs text-gray-700 font-bold mt-1 uppercase tracking-tighter">Key: {setting.key}</p>
           </div>
         ))}
       </div>

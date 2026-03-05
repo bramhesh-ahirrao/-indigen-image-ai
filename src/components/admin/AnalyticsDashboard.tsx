@@ -11,7 +11,7 @@ export const AnalyticsDashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-gray-900">Analytics Dashboard</h2>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map(stat => (
           <div key={stat.label} className="bg-white rounded-lg shadow p-6">
@@ -31,33 +31,33 @@ export const AnalyticsDashboard: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-lg shadow p-6">
-          <h3 className="text-lg font-semibold mb-4">Recent Payments</h3>
+          <h3 className="text-lg font-bold text-gray-900 mb-4">Recent Payments</h3>
           <div className="space-y-3">
-            <div className="flex justify-between items-center py-2 border-b">
+            <div className="flex justify-between items-center py-2 border-b text-gray-800">
               <span>john@example.com</span>
-              <span className="font-semibold">₹99</span>
+              <span className="font-semibold text-gray-900">₹99</span>
             </div>
-            <div className="flex justify-between items-center py-2 border-b">
+            <div className="flex justify-between items-center py-2 border-b text-gray-800">
               <span>jane@example.com</span>
-              <span className="font-semibold">₹349</span>
+              <span className="font-semibold text-gray-900">₹349</span>
             </div>
           </div>
         </div>
 
         <div className="bg-white rounded-lg shadow p-6">
-          <h3 className="text-lg font-semibold mb-4">System Status</h3>
+          <h3 className="text-lg font-bold text-gray-900 mb-4">System Status</h3>
           <div className="space-y-3">
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center text-gray-800 font-medium">
               <span>Database</span>
-              <span className="text-green-600 font-semibold">✅ Connected</span>
+              <span className="text-green-600 font-bold">✅ Connected</span>
             </div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center text-gray-800 font-medium">
               <span>Cashfree API</span>
-              <span className="text-green-600 font-semibold">✅ Active</span>
+              <span className="text-green-600 font-bold">✅ Active</span>
             </div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center text-gray-800 font-medium">
               <span>Gemini API</span>
-              <span className="text-green-600 font-semibold">✅ Active</span>
+              <span className="text-green-600 font-bold">✅ Active</span>
             </div>
           </div>
         </div>

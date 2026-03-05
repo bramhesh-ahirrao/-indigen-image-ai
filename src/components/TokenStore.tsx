@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { paymentAPI, aiAPI } from './services/apiService';
+import { paymentAPI, aiAPI } from '../services/apiService';
 
 interface TokenPackage {
   _id: string;
@@ -54,7 +54,7 @@ const TokenStore: React.FC<TokenStoreProps> = ({ onClose, onTokensPurchased }) =
     try {
       const response = await paymentAPI.createOrder(packageId);
       const { paymentSessionId } = response.data;
-      
+
       // Redirect to Cashfree payment page
       const cashfree = new (window as any).Cashfree(paymentSessionId);
       cashfree.redirect();
@@ -94,17 +94,17 @@ const TokenStore: React.FC<TokenStoreProps> = ({ onClose, onTokensPurchased }) =
             <div key={pkg._id} className="bg-surfaceHighlight rounded-lg p-6 border border-gray-700">
               <h3 className="text-xl font-bold text-white mb-2">{pkg.name}</h3>
               <p className="text-gray-400 mb-4">{pkg.description}</p>
-              
+
               <div className="mb-4">
                 <span className="text-3xl font-bold text-primary">₹{pkg.price.amount}</span>
                 <span className="text-gray-400 ml-2">{pkg.price.currency}</span>
               </div>
-              
+
               <div className="mb-4">
                 <span className="text-2xl font-bold text-white">{pkg.tokens}</span>
                 <span className="text-gray-400 ml-2">tokens</span>
               </div>
-              
+
               <ul className="space-y-2 mb-6">
                 {pkg.features.map((feature, index) => (
                   <li key={index} className="text-gray-300 flex items-center">
@@ -113,7 +113,7 @@ const TokenStore: React.FC<TokenStoreProps> = ({ onClose, onTokensPurchased }) =
                   </li>
                 ))}
               </ul>
-              
+
               <button
                 onClick={() => handlePurchase(pkg._id)}
                 disabled={purchasing === pkg._id}

@@ -1,3 +1,4 @@
+require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const { Admin, SystemSettings, ApiKey } = require('./models');
 
@@ -5,10 +6,9 @@ async function setupAdmin() {
   try {
     console.log('🎯 Setting up admin dashboard...');
 
-    // Create default admin user
+    const hashedPassword = await bcrypt.hash('admin123', 10);
     const adminExists = await Admin.findOne({ where: { username: 'admin' } });
     if (!adminExists) {
-      const hashedPassword = await bcrypt.hash('admin123', 10);
       await Admin.create({
         username: 'admin',
         email: 'admin@indigenai.com',
@@ -17,7 +17,8 @@ async function setupAdmin() {
       });
       console.log('✅ Default admin created: username: admin, password: admin123');
     } else {
-      console.log('ℹ️  Admin user already exists');
+      await adminExists.update({ password: hashedPassword });
+      console.log('ℹ️  Admin user already exists - Password reset to admin123');
     }
 
     // Create default system settings

@@ -20,7 +20,7 @@ const login = async (req, res) => {
     }
 
     const admin = await Admin.findOne({ where: { username } });
-    if (!admin || !admin.is_active) {
+    if (!admin) {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
@@ -77,7 +77,7 @@ const getApiKeys = async (req, res) => {
 const createApiKey = async (req, res) => {
   try {
     const { service_name, key_name, key_value, description, is_active } = req.body;
-    
+
     const apiKey = await ApiKey.create({
       service_name,
       key_name,
@@ -85,7 +85,7 @@ const createApiKey = async (req, res) => {
       description,
       is_active: is_active !== undefined ? is_active : true
     });
-    
+
     res.status(201).json({ apiKey });
   } catch (error) {
     console.error('Create API key error:', error);
@@ -97,12 +97,12 @@ const updateApiKey = async (req, res) => {
   try {
     const { id } = req.params;
     const { service_name, key_name, key_value, description, is_active } = req.body;
-    
+
     const apiKey = await ApiKey.findByPk(id);
     if (!apiKey) {
       return res.status(404).json({ message: 'API key not found' });
     }
-    
+
     await apiKey.update({
       service_name,
       key_name,
@@ -110,7 +110,7 @@ const updateApiKey = async (req, res) => {
       description,
       is_active
     });
-    
+
     res.json({ apiKey });
   } catch (error) {
     console.error('Update API key error:', error);
@@ -122,11 +122,11 @@ const deleteApiKey = async (req, res) => {
   try {
     const { id } = req.params;
     const apiKey = await ApiKey.findByPk(id);
-    
+
     if (!apiKey) {
       return res.status(404).json({ message: 'API key not found' });
     }
-    
+
     await apiKey.destroy();
     res.json({ message: 'API key deleted successfully' });
   } catch (error) {
@@ -151,8 +151,8 @@ const getTokenPackages = async (req, res) => {
 const createTokenPackage = async (req, res) => {
   try {
     const { name, tokens, price_amount, price_currency, type, description, is_active } = req.body;
-    
-    const package = await TokenPackage.create({
+
+    const tokenPackage = await TokenPackage.create({
       name,
       tokens,
       price_amount,
@@ -161,8 +161,8 @@ const createTokenPackage = async (req, res) => {
       description,
       is_active: is_active !== undefined ? is_active : true
     });
-    
-    res.status(201).json({ package });
+
+    res.status(201).json({ package: tokenPackage });
   } catch (error) {
     console.error('Create token package error:', error);
     res.status(500).json({ message: 'Server error' });
@@ -173,13 +173,13 @@ const updateTokenPackage = async (req, res) => {
   try {
     const { id } = req.params;
     const { name, tokens, price_amount, price_currency, type, description, is_active } = req.body;
-    
-    const package = await TokenPackage.findByPk(id);
-    if (!package) {
+
+    const tokenPackage = await TokenPackage.findByPk(id);
+    if (!tokenPackage) {
       return res.status(404).json({ message: 'Token package not found' });
     }
-    
-    await package.update({
+
+    await tokenPackage.update({
       name,
       tokens,
       price_amount,
@@ -188,8 +188,8 @@ const updateTokenPackage = async (req, res) => {
       description,
       is_active
     });
-    
-    res.json({ package });
+
+    res.json({ package: tokenPackage });
   } catch (error) {
     console.error('Update token package error:', error);
     res.status(500).json({ message: 'Server error' });
@@ -199,13 +199,13 @@ const updateTokenPackage = async (req, res) => {
 const deleteTokenPackage = async (req, res) => {
   try {
     const { id } = req.params;
-    const package = await TokenPackage.findByPk(id);
-    
-    if (!package) {
+    const tokenPackage = await TokenPackage.findByPk(id);
+
+    if (!tokenPackage) {
       return res.status(404).json({ message: 'Token package not found' });
     }
-    
-    await package.destroy();
+
+    await tokenPackage.destroy();
     res.json({ message: 'Token package deleted successfully' });
   } catch (error) {
     console.error('Delete token package error:', error);
@@ -218,14 +218,14 @@ const getUsers = async (req, res) => {
   try {
     const { page = 1, limit = 10, search } = req.query;
     const offset = (page - 1) * limit;
-    
+
     const whereClause = search ? {
       [Op.or]: [
         { name: { [Op.like]: `%${search}%` } },
         { email: { [Op.like]: `%${search}%` } }
       ]
     } : {};
-    
+
     const users = await User.findAndCountAll({
       where: whereClause,
       limit: parseInt(limit),
@@ -236,7 +236,7 @@ const getUsers = async (req, res) => {
         { model: TokenUsage, as: 'tokenUsages', attributes: ['id', 'tokens_used', 'created_at'] }
       ]
     });
-    
+
     res.json({
       users: users.rows,
       pagination: {
@@ -260,11 +260,11 @@ const getUser = async (req, res) => {
         { model: TokenUsage, as: 'tokenUsages' }
       ]
     });
-    
+
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
-    
+
     res.json({ user });
   } catch (error) {
     console.error('Get user error:', error);
@@ -276,19 +276,19 @@ const updateUser = async (req, res) => {
   try {
     const { id } = req.params;
     const { name, email, tokens_available, subscription_plan } = req.body;
-    
+
     const user = await User.findByPk(id);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
-    
+
     await user.update({
       name,
       email,
       tokens_available,
       subscription_plan
     });
-    
+
     res.json({ user });
   } catch (error) {
     console.error('Update user error:', error);
@@ -300,11 +300,11 @@ const deleteUser = async (req, res) => {
   try {
     const { id } = req.params;
     const user = await User.findByPk(id);
-    
+
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
-    
+
     await user.destroy();
     res.json({ message: 'User deleted successfully' });
   } catch (error) {
@@ -318,7 +318,7 @@ const getPayments = async (req, res) => {
   try {
     const { page = 1, limit = 10, status, startDate, endDate } = req.query;
     const offset = (page - 1) * limit;
-    
+
     const whereClause = {};
     if (status) whereClause.status = status;
     if (startDate && endDate) {
@@ -326,7 +326,7 @@ const getPayments = async (req, res) => {
         [Op.between]: [new Date(startDate), new Date(endDate)]
       };
     }
-    
+
     const payments = await Payment.findAndCountAll({
       where: whereClause,
       limit: parseInt(limit),
@@ -337,7 +337,7 @@ const getPayments = async (req, res) => {
         { model: TokenPackage, as: 'tokenPackage', attributes: ['id', 'name', 'tokens'] }
       ]
     });
-    
+
     res.json({
       payments: payments.rows,
       pagination: {
@@ -361,11 +361,11 @@ const getPayment = async (req, res) => {
         { model: TokenPackage, as: 'tokenPackage' }
       ]
     });
-    
+
     if (!payment) {
       return res.status(404).json({ message: 'Payment not found' });
     }
-    
+
     res.json({ payment });
   } catch (error) {
     console.error('Get payment error:', error);
@@ -389,14 +389,14 @@ const getSettings = async (req, res) => {
 const updateSettings = async (req, res) => {
   try {
     const settings = req.body;
-    
+
     for (const [key, value] of Object.entries(settings)) {
       await SystemSettings.update(
         { setting_value: value },
         { where: { setting_key: key } }
       );
     }
-    
+
     res.json({ message: 'Settings updated successfully' });
   } catch (error) {
     console.error('Update settings error:', error);
@@ -411,13 +411,13 @@ const getAnalytics = async (req, res) => {
     const totalRevenue = await Payment.sum('amount', { where: { status: 'completed' } });
     const activeSubscriptions = await User.count({ where: { subscription_plan: { [Op.ne]: 'free' } } });
     const totalTokensUsed = await TokenUsage.sum('tokens_used');
-    
+
     const recentPayments = await Payment.findAll({
       limit: 10,
       order: [['created_at', 'DESC']],
       include: [{ model: User, as: 'user', attributes: ['name', 'email'] }]
     });
-    
+
     res.json({
       totalUsers,
       totalRevenue: totalRevenue || 0,
@@ -435,22 +435,22 @@ const getDashboardStats = async (req, res) => {
   try {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    
+
     const todayUsers = await User.count({
       where: { created_at: { [Op.gte]: today } }
     });
-    
+
     const todayRevenue = await Payment.sum('amount', {
       where: {
         status: 'completed',
         created_at: { [Op.gte]: today }
       }
     });
-    
+
     const todayTokens = await TokenUsage.sum('tokens_used', {
       where: { created_at: { [Op.gte]: today } }
     });
-    
+
     res.json({
       todayUsers,
       todayRevenue: todayRevenue || 0,

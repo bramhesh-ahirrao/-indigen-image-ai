@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { adminApi } from '../../services/adminApi';
 
 interface ApiKey {
   id: number;
@@ -21,42 +22,8 @@ export const ApiKeyManager: React.FC = () => {
 
   const loadApiKeys = async () => {
     try {
-      // TODO: Replace with real API call before production
-      const mockKeys: ApiKey[] = [
-        {
-          id: 1,
-          service_name: 'google',
-          key_name: 'gemini_api_key',
-          key_value: 'your-gemini-api-key-here',
-          is_active: true,
-          description: 'Google Gemini API key for AI generation'
-        },
-        {
-          id: 2,
-          service_name: 'cashfree',
-          key_name: 'app_id',
-          key_value: 'your-cashfree-app-id',
-          is_active: true,
-          description: 'Cashfree payment gateway App ID'
-        },
-        {
-          id: 3,
-          service_name: 'cashfree',
-          key_name: 'secret_key',
-          key_value: 'your-cashfree-secret-key',
-          is_active: true,
-          description: 'Cashfree payment gateway Secret Key'
-        },
-        {
-          id: 4,
-          service_name: 'cashfree',
-          key_name: 'webhook_secret',
-          key_value: 'your-cashfree-webhook-secret',
-          is_active: true,
-          description: 'Cashfree webhook secret for verification'
-        }
-      ];
-      setApiKeys(mockKeys);
+      const response = await adminApi.getApiKeys();
+      setApiKeys(response.data.apiKeys);
     } catch (error) {
       console.error('Error loading API keys:', error);
     } finally {
@@ -66,11 +33,12 @@ export const ApiKeyManager: React.FC = () => {
 
   const handleSave = async (key: ApiKey) => {
     try {
-      // TODO: Replace with real API call before production
       if (editingKey) {
+        await adminApi.updateApiKey(key.id, key);
         setApiKeys(apiKeys.map(k => k.id === key.id ? key : k));
       } else {
-        setApiKeys([...apiKeys, { ...key, id: Date.now() }]);
+        const response = await adminApi.createApiKey(key);
+        setApiKeys([...apiKeys, response.data.apiKey]);
       }
       setEditingKey(null);
       setShowForm(false);
@@ -81,9 +49,13 @@ export const ApiKeyManager: React.FC = () => {
 
   const handleToggle = async (id: number) => {
     try {
-      setApiKeys(apiKeys.map(k =>
-        k.id === id ? { ...k, is_active: !k.is_active } : k
-      ));
+      const keyToToggle = apiKeys.find(k => k.id === id);
+      if (keyToToggle) {
+        await adminApi.updateApiKey(id, { ...keyToToggle, is_active: !keyToToggle.is_active });
+        setApiKeys(apiKeys.map(k =>
+          k.id === id ? { ...k, is_active: !k.is_active } : k
+        ));
+      }
     } catch (error) {
       console.error('Error toggling API key:', error);
     }
@@ -92,6 +64,7 @@ export const ApiKeyManager: React.FC = () => {
   const handleDelete = async (id: number) => {
     if (window.confirm('Are you sure you want to delete this API key?')) {
       try {
+        await adminApi.deleteApiKey(id);
         setApiKeys(apiKeys.filter(k => k.id !== id));
       } catch (error) {
         console.error('Error deleting API key:', error);
@@ -131,17 +104,17 @@ export const ApiKeyManager: React.FC = () => {
             <div className="flex justify-between items-start">
               <div className="flex-1">
                 <div className="flex items-center space-x-3 mb-2">
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${getServiceColor(key.service_name)}`}>
+                  <span className={`px-2 py-1 rounded-full text-xs font-bold ${getServiceColor(key.service_name)}`}>
                     {key.service_name.toUpperCase()}
                   </span>
-                  <span className="font-medium text-gray-900">{key.key_name}</span>
-                  <span className={`px-2 py-1 rounded-full text-xs ${key.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                  <span className="font-bold text-gray-900">{key.key_name}</span>
+                  <span className={`px-2 py-1 rounded-full text-xs font-bold ${key.is_active ? 'bg-green-100 text-green-900' : 'bg-red-100 text-red-900'
                     }`}>
                     {key.is_active ? 'Active' : 'Inactive'}
                   </span>
                 </div>
-                <p className="text-sm text-gray-600 mb-2">{key.description}</p>
-                <div className="text-sm font-mono bg-gray-50 p-2 rounded">
+                <p className="text-sm text-gray-800 font-medium mb-2">{key.description}</p>
+                <div className="text-sm font-mono font-bold bg-gray-100 p-2 rounded text-blue-900">
                   {key.key_value ? `${key.key_value.substring(0, 20)}...` : 'Not configured'}
                 </div>
               </div>

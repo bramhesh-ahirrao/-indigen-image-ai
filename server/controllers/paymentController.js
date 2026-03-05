@@ -1,13 +1,13 @@
-const { Cashfree } = require('cashfree-pg');
+const { Cashfree, CFEnvironment } = require('cashfree-pg');
 const { User, Payment, TokenPackage } = require('../models');
 const { v4: uuidv4 } = require('uuid');
 
 // Initialize Cashfree
 Cashfree.XClientId = process.env.CASHFREE_APP_ID;
 Cashfree.XClientSecret = process.env.CASHFREE_SECRET_KEY;
-Cashfree.XEnvironment = process.env.CASHFREE_ENVIRONMENT === 'PRODUCTION' 
-  ? Cashfree.Environment.PRODUCTION 
-  : Cashfree.Environment.SANDBOX;
+Cashfree.XEnvironment = process.env.CASHFREE_ENVIRONMENT === 'PRODUCTION'
+  ? CFEnvironment.PRODUCTION
+  : CFEnvironment.SANDBOX;
 
 // @desc    Get all token packages
 // @route   GET /api/packages
@@ -167,12 +167,12 @@ const getPaymentHistory = async (req, res) => {
 const handleWebhook = async (req, res) => {
   try {
     const { data } = req.body;
-    
+
     if (data.payment_status === 'SUCCESS') {
       const payment = await Payment.findOne({
         where: { order_id: data.order.order_id, status: 'PENDING' }
       });
-      
+
       if (payment) {
         await payment.update({
           status: 'SUCCESS',

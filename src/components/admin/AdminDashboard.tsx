@@ -77,10 +77,10 @@ export const AdminDashboard: React.FC = () => {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <h1 className="text-2xl font-bold text-gray-900">Indigen AI Admin</h1>
-              <span className="ml-4 text-sm text-gray-500">Welcome, {admin.username}</span>
+              <span className="ml-4 text-sm text-gray-700 font-medium">Welcome, {admin.username}</span>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-600">Role: {admin.role}</span>
+              <span className="text-sm text-gray-700 font-medium">Role: {admin.role}</span>
               <button
                 onClick={handleLogout}
                 className="bg-red-600 text-white px-4 py-2 rounded-md text-sm hover:bg-red-700"
@@ -103,11 +103,11 @@ export const AdminDashboard: React.FC = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full text-left px-4 py-3 rounded-md flex items-center space-x-3 transition-colors ${activeTab === tab.id
                     ? 'bg-blue-50 text-blue-700 border-l-4 border-blue-700'
-                    : 'text-gray-700 hover:bg-gray-50'
+                    : 'text-gray-800 hover:bg-gray-50'
                     }`}
                 >
-                  <span>{tab.icon}</span>
-                  <span>{tab.label}</span>
+                  <span className="text-xl">{tab.icon}</span>
+                  <span className="font-medium">{tab.label}</span>
                 </button>
               ))}
             </nav>
